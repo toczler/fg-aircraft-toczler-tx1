@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Toczler TX-1: single-engine high-wing turboprop, own design (Toczler, 2026). GPL v2 or later. -->
+<PropertyList>
+  <sim>
+    <sound> <path>Aircraft/Toczler-TX1/Sounds/tx1-sound.xml</path> </sound>
+    <instrumentation> <path>Aircraft/Toczler-TX1/Systems/instrumentation-tx1.xml</path> </instrumentation>
+    <!-- Autopilot GFC 700 (FG1000, as in c172p-fg1000-gfc): replaces the default autopilot n=0.
+         Acts on /controls/flight/aileron and elevator-trim; own copy Systems/GFC700-tx1.xml, pitch gains below (autopilot/tx1) -->
+    <systems>
+      <autopilot n="0"> <path>Aircraft/Toczler-TX1/Systems/GFC700-tx1.xml</path> </autopilot>
+    </systems>
+    <!-- Pilot figure visible from outside (Generic/Pilot/General hides itself otherwise) -->
+    <rendering> <pilot-model> <enabled type="bool">true</enabled> </pilot-model> </rendering>
+    <description>Toczler TX-1 (STOL turboprop)</description>
+    <long-description>Own design: STOL bush plane, high wing with fixed gear, double-slotted flaps up to 40°, PT6A-class turbine (750 shp), Garmin G1000 with GFC 700 autopilot. Version 0.1 (alpha).</long-description>
+    <author>Toczler</author>
+    <status>alpha</status>
+    <aircraft-version>0.1</aircraft-version>
+    <splash-texture>Aircraft/Toczler-TX1/splash.png</splash-texture>
+    <previews>
+      <preview><type>exterior</type><splash type="bool">true</splash><path>previews/tx1-1.png</path></preview>
+      <preview><type>exterior</type><splash type="bool">true</splash><path>previews/tx1-2.png</path></preview>
+      <preview><type>panel</type><splash type="bool">true</splash><path>previews/tx1-3.png</path></preview>
+    </previews>
+    <minimum-fg-version>2024.1</minimum-fg-version>
+    <flight-model>jsb</flight-model>
+    <aero>tx1</aero>
+    <tags>
+      <tag>high-wing</tag>
+      <tag>fixed-gear</tag>
+      <tag>single-engine</tag>
+      <tag>turboprop</tag>
+    </tags>
+    <model>
+      <path>Aircraft/Toczler-TX1/Models/tx1-model.xml</path>
+    </model>
+    <view n="0">
+      <internal type="bool">true</internal>
+      <config>
+        <x-offset-m type="double">-0.36</x-offset-m>
+        <y-offset-m type="double">0.45</y-offset-m>
+        <z-offset-m type="double">-0.85</z-offset-m>
+        <pitch-offset-deg>-10</pitch-offset-deg>
+        <default-field-of-view-deg>65</default-field-of-view-deg>
+      </config>
+    </view>
+    <flaps>
+      <setting>0.00</setting>
+      <setting>0.25</setting>
+      <setting>0.50</setting>
+      <setting>0.75</setting>
+      <setting>1.00</setting>
+    </flaps>
+    <help>
+      <title>Toczler TX-1</title>
+      <line>Version 0.1: flight model from scaled c172x coefficients, PT6A class 750 shp.</line>
+      <line>Flaps [ and ], throttle Page Up/Down, propeller (advance) Ctrl+Page Up/Down.</line>
+      <line>Doors: d = left pilot door, D = right door, Ctrl+D = right cargo door.</line>
+      <line>Lights: O navigation lights, K beacon, Ctrl+K strobes, L landing light, Ctrl+L taxi light.</line>
+      <line>Cockpit: overhead switch console (click), parking brake handle on the knee panel, fuel selector on the console (click cycles OFF/LEFT/BOTH/RIGHT).</line>
+      <line>Menu TX-1: Autostart, Shut down engine, G1000 screens as separate windows.</line>
+      <line>Checklists: Help - Checklists.</line>
+      <line>Cold and dark start: --prop:/tx1/cold-and-dark=1. Rudder trim: knob on the console (left/middle click, wheel).</line>
+    </help>
+    <checklists include="Checklists/checklists.xml"/>
+    <!-- 28.11.2026: menu TX-1 – autostart/shutdown (Nasal/autostart.nas), G1000 screens as separate windows -->
+    <menubar>
+      <default>
+        <menu n="100">
+          <label>TX-1</label>
+          <enabled type="bool">true</enabled>
+          <item> <label>Autostart</label>
+            <binding> <command>nasal</command> <script>tx1_autostart.autostart();</script> </binding> </item>
+          <item> <label>Shut down engine</label>
+            <binding> <command>nasal</command> <script>tx1_autostart.abstellen();</script> </binding> </item>
+          <item> <label>PFD left (window)</label>
+            <binding> <command>nasal</command> <script>tx1_g1000.fenster(1);</script> </binding> </item>
+          <item> <label>MFD (window)</label>
+            <binding> <command>nasal</command> <script>tx1_g1000.fenster(2);</script> </binding> </item>
+          <item> <label>PFD right (window)</label>
+            <binding> <command>nasal</command> <script>tx1_g1000.fenster(3);</script> </binding> </item>
+        </menu>
+      </default>
+    </menubar>
+  </sim>
+  <!-- Doors: aircraft.door from FGData, 2 s swing time -->
+  <nasal>
+    <tx1_g1000>
+      <file>Nasal/g1000.nas</file>
+    </tx1_g1000>
+    <tx1_elektrik>
+      <file>Nasal/elektrik.nas</file>
+    </tx1_elektrik>
+    <tx1_schaden>
+      <file>Nasal/schaden.nas</file>
+    </tx1_schaden>
+    <tx1_autostart>
+      <file>Nasal/autostart.nas</file>
+    </tx1_autostart>
+    <tx1>
+      <script><![CDATA[
+        var tuer_l = aircraft.door.new("sim/model/door-positions/tuer-l", 2);
+        var tuer_r = aircraft.door.new("sim/model/door-positions/tuer-r", 2);
+        var frachttuer_r = aircraft.door.new("sim/model/door-positions/frachttuer-r", 2.5);
+        # Exterior lights: strobe double flash, beacon once per second
+        var blitz = aircraft.light.new("sim/model/lights/strobe", [0.05, 0.08, 0.05, 1.10], "controls/lighting/strobe");
+        var beacon = aircraft.light.new("sim/model/lights/beacon", [0.12, 0.90], "controls/lighting/beacon");
+        var umschalten = func(p) { setprop(p, !getprop(p)); };
+        # Lighting the ground: in 2024.1 (ALS) via the built-in landing light spots
+        var als = "sim/rendering/als-secondary-lights/";
+        setprop(als ~ "landing-light1-offset-deg", -2.0);
+        setprop(als ~ "landing-light2-offset-deg", 8.0);
+        setlistener("controls/lighting/landing-lights", func(n) { setprop(als ~ "use-landing-light", n.getBoolValue()); }, 1, 0);
+        setlistener("controls/lighting/taxi-light", func(n) { setprop(als ~ "use-alt-landing-light", n.getBoolValue()); }, 1, 0);
+      ]]></script>
+    </tx1>
+  </nasal>
+  <input>
+    <keyboard>
+      <key n="100"> <name>d</name> <desc>Left pilot door</desc>
+        <binding> <command>nasal</command> <script>tx1.tuer_l.toggle()</script> </binding> </key>
+      <key n="68"> <name>D</name> <desc>Right door</desc>
+        <binding> <command>nasal</command> <script>tx1.tuer_r.toggle()</script> </binding> </key>
+      <key n="4"> <name>Ctrl-D</name> <desc>Right cargo door</desc>
+        <binding> <command>nasal</command> <script>tx1.frachttuer_r.toggle()</script> </binding> </key>
+      <key n="79"> <name>O</name> <desc>Navigation lights</desc>
+        <binding> <command>nasal</command> <script>tx1_elektrik.umschalten("nav")</script> </binding> </key>
+      <key n="75"> <name>K</name> <desc>Beacon</desc>
+        <binding> <command>nasal</command> <script>tx1_elektrik.umschalten("beacon")</script> </binding> </key>
+      <key n="11"> <name>Ctrl-K</name> <desc>Strobe lights</desc>
+        <binding> <command>nasal</command> <script>tx1_elektrik.umschalten("strobe")</script> </binding> </key>
+      <key n="76"> <name>L</name> <desc>Landing light</desc>
+        <binding> <command>nasal</command> <script>tx1_elektrik.umschalten("landing")</script> </binding> </key>
+      <key n="12"> <name>Ctrl-L</name> <desc>Taxi light</desc>
+        <binding> <command>nasal</command> <script>tx1_elektrik.umschalten("taxi")</script> </binding> </key>
+    </keyboard>
+  </input>
+  <autopilot>
+    <tx1>   <!-- GFC 700 pitch cascade (Systems/GFC700-tx1.xml), tuned in flight (3500 ft, 130 kt, ALT):
+                 the Cessna values (vs Ti 1, pitch Kp -0.05 Ti 1) oscillated (pitch 2.7°, VS 576 fpm, nose slightly
+                 up and down); now pitch 0.4°, VS ~85 fpm, altitude ±1 ft -->
+      <vs-kp type="double">0.1</vs-kp> <vs-ti type="double">4.0</vs-ti>
+      <pitch-kp type="double">-0.25</pitch-kp> <pitch-ti type="double">4.0</pitch-ti>
+    </tx1>
+  </autopilot>
+  <controls>
+    <lighting>
+      <nav-lights type="bool">false</nav-lights> <beacon type="bool">false</beacon> <strobe type="bool">false</strobe>
+      <landing-lights type="bool">false</landing-lights> <taxi-light type="bool">false</taxi-light>
+    </lighting>
+    <engines>
+      <engine n="0">
+        <propeller-pitch type="double">1.0</propeller-pitch>
+        <cutoff type="bool">false</cutoff>
+      </engine>
+    </engines>
+  </controls>
+</PropertyList>

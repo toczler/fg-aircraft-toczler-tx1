@@ -1,0 +1,7 @@
+# Sicherungen und Zwischendateien
+*.vor_*
+*.blend1
+__pycache__/
+*.log
+# FlightGear-Autosave / lokale Daten
+fghome/

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tyres of the TX-1: like cockpit-metall, but with the tyre normal/ORM textures -->
+<PropertyList>
+  <name>Aircraft/Toczler-TX1/Models/Effects/reifen</name>
+  <inherits-from>Aircraft/Toczler-TX1/Models/Effects/cockpit-metall</inherits-from>
+  <parameters>
+    <texture n="1">
+      <image>Aircraft/Toczler-TX1/Models/tx1_reifen_normal.png</image>
+      <type>2d</type> <filter>linear-mipmap-linear</filter> <wrap-s>repeat</wrap-s> <wrap-t>repeat</wrap-t>
+    </texture>
+    <texture n="2">
+      <image>Aircraft/Toczler-TX1/Models/tx1_reifen_orm.png</image>
+      <type>2d</type> <filter>linear-mipmap-linear</filter> <wrap-s>repeat</wrap-s> <wrap-t>repeat</wrap-t>
+    </texture>
+  </parameters>
+</PropertyList>

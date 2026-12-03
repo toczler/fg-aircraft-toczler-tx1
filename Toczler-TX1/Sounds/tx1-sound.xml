@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Toczler TX-1 sounds (28.11.2026). All sound files are from FGData (Sounds/*.wav, GPL), referenced, not copied.
+     Turbine whine follows Ng (/engines/engine[0]/n1), propeller and turboprop roar follow the propeller rpm,
+     switches click via /tx1/sound/click (Nasal/elektrik.nas). -->
+<PropertyList>
+  <fx>
+
+    <!-- Starter motor while STARTER is on -->
+    <starter>
+      <name>starter</name>
+      <mode>looped</mode>
+      <path>Sounds/starter_loop.wav</path>
+      <condition> <property>/controls/engines/engine[0]/starter</property> </condition>
+      <volume> <factor>0.5</factor> </volume>
+      <reference-dist>20</reference-dist> <max-dist>300</max-dist>
+    </starter>
+
+    <!-- Light-off -->
+    <lightoff>
+      <name>lightoff</name>
+      <mode>once</mode>
+      <path>Sounds/turbine_start.wav</path>
+      <condition> <property>/engines/engine[0]/running</property> </condition>
+      <volume> <factor>0.6</factor> </volume>
+      <reference-dist>50</reference-dist> <max-dist>1000</max-dist>
+    </lightoff>
+
+    <!-- Spool-down after shutdown -->
+    <shutdown>
+      <name>shutdown</name>
+      <mode>once</mode>
+      <path>Sounds/turbine_shutdown.wav</path>
+      <condition>
+        <and>
+          <not> <property>/engines/engine[0]/running</property> </not>
+          <greater-than> <property>/engines/engine[0]/n1</property> <value>20</value> </greater-than>
+        </and>
+      </condition>
+      <volume> <factor>0.6</factor> </volume>
+      <reference-dist>50</reference-dist> <max-dist>1000</max-dist>
+    </shutdown>
+
+    <!-- Turbine whine (gas generator) -->
+    <whine>
+      <name>whine</name>
+      <mode>looped</mode>
+      <path>Sounds/turbine_loop.wav</path>
+      <condition> <greater-than> <property>/engines/engine[0]/n1</property> <value>8</value> </greater-than> </condition>
+      <volume>
+        <property>/engines/engine[0]/n1</property>
+        <factor>0.004</factor> <min>0.05</min> <max>0.45</max>
+      </volume>
+      <pitch>
+        <property>/engines/engine[0]/n1</property>
+        <factor>0.008</factor> <offset>0.2</offset> <min>0.3</min> <max>1.3</max>
+      </pitch>
+      <reference-dist>40</reference-dist> <max-dist>1500</max-dist>
+    </whine>
+
+    <!-- Turboprop roar, louder with power (torque) -->
+    <engine>
+      <name>engine</name>
+      <mode>looped</mode>
+      <path>Sounds/turboprop1.wav</path>
+      <condition> <property>/engines/engine[0]/running</property> </condition>
+      <volume>
+        <property>/fdm/jsbsim/propulsion/engine/power-hp</property>
+        <factor>0.0009</factor> <offset>0.25</offset> <min>0.25</min> <max>0.95</max>
+      </volume>
+      <pitch>
+        <property>/engines/engine[0]/thruster/rpm</property>
+        <factor>0.0004</factor> <offset>0.35</offset> <min>0.4</min> <max>1.2</max>
+      </pitch>
+      <reference-dist>100</reference-dist> <max-dist>4000</max-dist>
+    </engine>
+
+    <!-- Propeller -->
+    <propeller>
+      <name>propeller</name>
+      <mode>looped</mode>
+      <path>Sounds/prop.wav</path>
+      <condition> <greater-than> <property>/engines/engine[0]/thruster/rpm</property> <value>100</value> </greater-than> </condition>
+      <volume>
+        <property>/engines/engine[0]/thruster/rpm</property>
+        <factor>0.0003</factor> <max>0.5</max>
+      </volume>
+      <pitch>
+        <property>/engines/engine[0]/thruster/rpm</property>
+        <factor>0.0005</factor> <offset>0.3</offset> <max>1.3</max>
+      </pitch>
+      <reference-dist>60</reference-dist> <max-dist>2500</max-dist>
+    </propeller>
+
+    <!-- Airflow -->
+    <wind>
+      <name>wind</name>
+      <mode>looped</mode>
+      <path>Sounds/wind.wav</path>
+      <condition> <greater-than> <property>/velocities/airspeed-kt</property> <value>30</value> </greater-than> </condition>
+      <volume>
+        <property>/velocities/airspeed-kt</property>
+        <factor>0.0025</factor> <max>0.6</max>
+      </volume>
+      <pitch>
+        <property>/velocities/airspeed-kt</property>
+        <factor>0.003</factor> <offset>0.6</offset> <max>1.4</max>
+      </pitch>
+    </wind>
+
+    <!-- Rolling on the ground (tundra tyres) -->
+    <rumble>
+      <name>rumble</name>
+      <mode>looped</mode>
+      <path>Sounds/rumble.wav</path>
+      <condition>
+        <and>
+          <or>
+            <property>/gear/gear[1]/wow</property>
+            <property>/gear/gear[2]/wow</property>
+          </or>
+          <greater-than> <property>/velocities/groundspeed-kt</property> <value>2</value> </greater-than>
+        </and>
+      </condition>
+      <volume>
+        <property>/velocities/groundspeed-kt</property>
+        <factor>0.012</factor> <max>0.7</max>
+      </volume>
+    </rumble>
+
+    <!-- Touchdown -->
+    <squeal>
+      <name>squeal</name>
+      <mode>once</mode>
+      <path>Sounds/squeal.wav</path>
+      <condition>
+        <and>
+          <or>
+            <property>/gear/gear[1]/wow</property>
+            <property>/gear/gear[2]/wow</property>
+          </or>
+          <greater-than> <property>/velocities/groundspeed-kt</property> <value>35</value> </greater-than>
+        </and>
+      </condition>
+      <volume> <factor>0.5</factor> </volume>
+    </squeal>
+
+    <!-- Stall warning horn (angle of attack, only in the air, needs power) -->
+    <stall>
+      <name>stall</name>
+      <mode>looped</mode>
+      <path>Sounds/stall.wav</path>
+      <condition>
+        <and>
+          <greater-than> <property>/fdm/jsbsim/aero/alpha-deg</property> <value>14</value> </greater-than>
+          <not> <property>/gear/gear[1]/wow</property> </not>
+          <greater-than> <property>/tx1/electrical/bus-volts</property> <value>20</value> </greater-than>
+        </and>
+      </condition>
+      <volume> <factor>0.6</factor> </volume>
+    </stall>
+
+    <!-- Flap motor while the flaps move -->
+    <flaps>
+      <name>flaps</name>
+      <mode>looped</mode>
+      <path>Sounds/flaps.wav</path>
+      <condition>
+        <greater-than>
+          <property>/tx1/sound/flaps-moving</property> <value>0.5</value>
+        </greater-than>
+      </condition>
+      <volume> <factor>0.4</factor> </volume>
+    </flaps>
+
+    <!-- Switches -->
+    <click>
+      <name>click</name>
+      <mode>once</mode>
+      <path>Sounds/click.wav</path>
+      <condition> <property>/tx1/sound/click</property> </condition>
+      <volume> <factor>0.7</factor> </volume>
+    </click>
+
+  </fx>
+</PropertyList>

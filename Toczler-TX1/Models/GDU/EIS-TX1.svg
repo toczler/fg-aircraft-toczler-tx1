@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erzeugt von werkzeuge/eis_svg_bauen.py (TX-1, Triebwerksanzeige Turbine) – nicht von Hand ändern -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768">
+<g id="layer1">
+<g id="EISGroup">
+<rect x="0" y="56" width="150" height="687" style="fill:#000000" />
+<text x="10.0" y="82.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">TRQ</text>
+<text x="10.0" y="95.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">FT-LB</text>
+<text id="EISTRQDisplay" x="88.0" y="94.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="112" width="130" height="7" style="fill:#303030" />
+<rect x="10.0" y="112" width="120.5" height="7" style="fill:#00d000" />
+<rect x="129.0" y="108" width="3" height="15" style="fill:#ff2020" />
+<path id="EISTRQPointer" d="M 10,112 L 4,101 L 16,101 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="156.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">ITT</text>
+<text x="10.0" y="169.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">°C</text>
+<text id="EISITTDisplay" x="88.0" y="168.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="186" width="130" height="7" style="fill:#303030" />
+<rect x="58.8" y="186" width="59.3" height="7" style="fill:#00d000" />
+<rect x="118.1" y="186" width="6.5" height="7" style="fill:#ffd800" />
+<rect x="123.1" y="182" width="3" height="15" style="fill:#ff2020" />
+<path id="EISITTPointer" d="M 10,186 L 4,175 L 16,175 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="230.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">PROP</text>
+<text x="10.0" y="243.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">RPM</text>
+<text id="EISNPDisplay" x="88.0" y="242.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="260" width="130" height="7" style="fill:#303030" />
+<rect x="101.0" y="260" width="19.5" height="7" style="fill:#00d000" />
+<rect x="119.0" y="256" width="3" height="15" style="fill:#ff2020" />
+<path id="EISNPPointer" d="M 10,260 L 4,249 L 16,249 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="304.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">NG</text>
+<text x="10.0" y="317.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">%RPM</text>
+<text id="EISNGDisplay" x="88.0" y="316.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="334" width="130" height="7" style="fill:#303030" />
+<rect x="71.5" y="334" width="58.6" height="7" style="fill:#00d000" />
+<rect x="130.1" y="334" width="3.1" height="7" style="fill:#ffd800" />
+<rect x="131.6" y="330" width="3" height="15" style="fill:#ff2020" />
+<path id="EISNGPointer" d="M 10,334 L 4,323 L 16,323 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="378.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">FFLOW</text>
+<text x="10.0" y="391.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">PPH</text>
+<text id="EISFFDisplay" x="88.0" y="390.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="408" width="130" height="7" style="fill:#303030" />
+<rect x="10.0" y="408" width="130.0" height="7" style="fill:#00d000" />
+<path id="EISFFPointer" d="M 10,408 L 4,397 L 16,397 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="452.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">OIL PRES</text>
+<text x="10.0" y="465.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">PSI</text>
+<text id="EISOILPDisplay" x="88.0" y="464.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="482" width="130" height="7" style="fill:#303030" />
+<rect x="53.3" y="482" width="48.8" height="7" style="fill:#ffd800" />
+<rect x="102.1" y="482" width="21.7" height="7" style="fill:#00d000" />
+<rect x="51.8" y="478" width="3" height="15" style="fill:#ff2020" />
+<rect x="122.2" y="478" width="3" height="15" style="fill:#ff2020" />
+<path id="EISOILPPointer" d="M 10,482 L 4,471 L 16,471 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="526.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">OIL TEMP</text>
+<text x="10.0" y="539.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">°C</text>
+<text id="EISOILTDisplay" x="88.0" y="538.0" style="font-size:18px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="556" width="130" height="7" style="fill:#303030" />
+<rect x="50.6" y="556" width="72.3" height="7" style="fill:#00d000" />
+<rect x="121.4" y="552" width="3" height="15" style="fill:#ff2020" />
+<path id="EISOILTPointer" d="M 10,556 L 4,545 L 16,545 Z" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+<text x="10.0" y="600.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">FUEL QTY</text>
+<text x="10.0" y="613.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:normal;fill:#ffffff">LB</text>
+<text id="EISFuelLDisplay" x="60.0" y="613.0" style="font-size:14px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<text id="EISFuelRDisplay" x="108.0" y="613.0" style="font-size:14px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<rect x="10" y="630" width="130" height="7" style="fill:#303030" />
+<rect x="26.2" y="630" width="113.8" height="7" style="fill:#00d000" />
+<rect x="10" y="630" width="16.2" height="7" style="fill:#ffd800" />
+<g id="EISFuelLPointer"><path d="M 10,630 L 4,619 L 16,619 Z" style="fill:#ffffff" /><text x="6.0" y="617.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">L</text></g>
+<g id="EISFuelRPointer"><path d="M 10,637 L 4,648 L 16,648 Z" style="fill:#ffffff" /><text x="6.0" y="659.0" style="font-size:10px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">R</text></g>
+<text x="10.0" y="682.0" style="font-size:11px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">BUS</text>
+<text id="EISVoltsDisplay" x="38.0" y="682.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0.0</text>
+<text x="78.0" y="682.0" style="font-size:11px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">BATT</text>
+<text id="EISAmpsDisplay" x="112.0" y="682.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">+0</text>
+<text x="10.0" y="700.0" style="font-size:11px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">USED</text>
+<text id="EISUsedDisplay" x="45.0" y="700.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">0</text>
+<text x="82.0" y="700.0" style="font-size:11px;font-family:'Liberation Sans';font-weight:bold;fill:#ffffff">END</text>
+<text id="EISEnduranceDisplay" x="112.0" y="700.0" style="font-size:13px;font-family:'Liberation Sans';font-weight:bold;fill:#00d000">-:--</text>
+<text id="EISWarnRDisplay" x="10.0" y="720.0" style="font-size:12px;font-family:'Liberation Sans';font-weight:bold;fill:#ff2020">-</text>
+<text id="EISWarnYDisplay" x="10.0" y="736.0" style="font-size:12px;font-family:'Liberation Sans';font-weight:bold;fill:#ffd800">-</text>
+</g>
+</g>
+</svg>

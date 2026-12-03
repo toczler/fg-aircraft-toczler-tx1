@@ -1,0 +1,946 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Toczler TX-1 exterior model. Parts from the Blender build script, angles from the JSBSim flight control system (tx1.xml). -->
+<PropertyList>
+  <path>tx1.ac</path>
+
+  <!-- Ailerons: hinge at the leading edge of the surfaces (x 1.13, z 0.79), STOL wing -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Querruder_L</object-name>
+    <property>/fdm/jsbsim/fcs/left-aileron-pos-rad</property>
+    <factor>-57.3</factor>  <!-- axis points left (-y): sign reversed, positive = trailing edge down -->
+    <axis> <x1-m>1.13</x1-m> <y1-m>-4.65</y1-m> <z1-m>0.79</z1-m> <x2-m>1.13</x2-m> <y2-m>-7.45</y2-m> <z2-m>0.79</z2-m> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Querruder_R</object-name>
+    <property>/fdm/jsbsim/fcs/right-aileron-pos-rad</property>
+    <factor>57.3</factor>
+    <axis> <x1-m>1.13</x1-m> <y1-m>4.65</y1-m> <z1-m>0.79</z1-m> <x2-m>1.13</x2-m> <y2-m>7.45</y2-m> <z2-m>0.79</z2-m> </axis>
+  </animation>
+  <!-- Flaps: up to 40 degrees down (double-slotted flaps) -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Klappe_L</object-name>
+    <object-name>Klappe_R</object-name>
+    <property>/fdm/jsbsim/fcs/flap-pos-deg</property>
+    <factor>1</factor>
+    <axis> <x1-m>1.13</x1-m> <y1-m>-1</y1-m> <z1-m>0.79</z1-m> <x2-m>1.13</x2-m> <y2-m>1</y2-m> <z2-m>0.79</z2-m> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hoehenruder</object-name>
+    <property>/fdm/jsbsim/fcs/elevator-pos-rad</property>
+    <factor>57.3</factor>
+    <axis> <x1-m>5.90</x1-m> <y1-m>-1</y1-m> <z1-m>0.47</z1-m> <x2-m>5.90</x2-m> <y2-m>1</y2-m> <z2-m>0.47</z2-m> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Seitenruder</object-name>
+    <property>/fdm/jsbsim/fcs/rudder-pos-rad</property>
+    <factor>-57.3</factor>  <!-- right pedal: rudder-pos-rad negative, trailing edge to the right (+y) -->
+    <axis> <x1-m>6.05</x1-m> <y1-m>0</y1-m> <z1-m>0.5</z1-m> <x2-m>6.05</x2-m> <y2-m>0</y2-m> <z2-m>2.0</z2-m> </axis>
+  </animation>
+
+  <!-- Propeller: blades at low rpm, a transparent disc above -->
+  <animation>
+    <type>spin</type>
+    <object-name>Propeller</object-name>
+    <property>/engines/engine[0]/thruster/rpm</property>
+    <factor>1</factor>
+    <center> <x-m>-3.30</x-m> <y-m>0</y-m> <z-m>-0.40</z-m> </center>
+    <axis> <x>-1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>select</type>
+    <object-name>Propeller</object-name>
+    <condition> <less-than> <property>/engines/engine[0]/thruster/rpm</property> <value>500</value> </less-than> </condition>
+  </animation>
+  <animation>
+    <type>select</type>
+    <object-name>Propeller_Scheibe</object-name>
+    <condition> <greater-than> <property>/engines/engine[0]/thruster/rpm</property> <value>500</value> </greater-than> </condition>
+  </animation>
+  <effect>
+    <inherits-from>Effects/model-transparent</inherits-from>
+    <object-name>Propeller_Scheibe</object-name>
+    <object-name>Fenster_L</object-name>
+    <object-name>Fenster_R</object-name>
+    <object-name>Frontscheibe</object-name>
+    <object-name>Tuer_L_Glas</object-name>
+    <object-name>Tuer_R_Glas</object-name>
+    <object-name>Frachttuer_R_Glas</object-name>
+  </effect>
+  <!-- Tyres with tread: next PBR with normal/ORM, 2024.1 colour texture -->
+  <effect>
+    <inherits-from>Aircraft/Toczler-TX1/Models/Effects/reifen</inherits-from>
+    <object-name>Bugrad</object-name>
+    <object-name>Rad_L</object-name>
+    <object-name>Rad_R</object-name>
+  </effect>
+  <!-- Cockpit metal look: next PBR with normal/ORM, 2024.1 colour texture -->
+  <effect>
+    <inherits-from>Aircraft/Toczler-TX1/Models/Effects/cockpit-metall</inherits-from>
+    <object-name>Instrumentenbrett</object-name>
+    <object-name>Mittelkonsole</object-name>
+    <object-name>Mittelkonsole_Deckel</object-name>
+    <object-name>Blendschutz_innen</object-name>
+    <object-name>Blendschutz_Kante</object-name>
+  </effect>
+  <!-- Pilot: generic figure from FGData (in 2024.1 and next, GPL), seated by its own
+       leg animation, hidden in the cockpit view (needs /sim/rendering/pilot-model/enabled, tx1-set.xml).
+       Left seat (centre y -0.30; at -0.36 the left foot poked out of the narrow fuselage floor), hip (figure x 0.30) ~12 cm ahead of the backrest, ~8 cm above the cushion (z -0.22; seat raised by 15 cm because the fuselage floor is only 7 cm below the cabin floor; eyes then at about z 0.40).
+       No scaling: a scale animation on the whole figure tore it apart in next (arms/legs outside the fuselage). -->
+  <model>
+    <name>Pilot</name>
+    <path>Aircraft/Generic/Pilot/General/pilot.xml</path>
+    <!-- lower legs angled forward to the pedals (default -90 = vertical, the feet poked out below the fuselage; at -40 and x -1.10 the toes were still slightly visible) -->
+    <!-- 28.11.2026 (the pilot figure sat inside the seat): measured in Blender (figure + tx1.ac, BVH overlap) – back and
+         head were 15 cm inside backrest/headrest, thighs 7 cm inside the cushion. Now 17 cm forward, 8.5 cm higher,
+         thighs 75 deg, lower legs -50 deg: free of seat, headrest and yoke; soles touch the floor slightly as before. -->
+    <overlay> <params> <legs> <upper-animation> <offset-deg type="float">75</offset-deg> </upper-animation>
+                              <lower-animation> <offset-deg type="float">-50</offset-deg> </lower-animation> </legs> </params> </overlay>
+    <offsets> <x-m>-1.23</x-m> <y-m>-0.29</y-m> <z-m>-0.035</z-m> </offsets>
+  </model>
+  <!-- Doors: pilot doors at the front, cargo door hinged at the rear (wing strut in front of it), axis = hinge edge (values from the model build script),
+       position /sim/model/door-positions/<door>/position-norm (aircraft.door in tx1-set.xml, keys d / D / Ctrl+D) -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Tuer_L</object-name>
+    <object-name>Tuer_L_Glas</object-name>
+    <object-name>Tuer_L_Griff</object-name>
+    <object-name>Tuer_L_Armlehne</object-name>
+    <object-name>Tuer_L_Polster</object-name>
+    <object-name>Tuer_L_Tasche</object-name>
+    <object-name>Tuer_L_Innengriff</object-name>
+    <object-name>Tuer_L_Innengriff_Mulde</object-name>
+    <object-name>Tuer_L_Streifen</object-name>
+    <property>/sim/model/door-positions/tuer-l/position-norm</property>
+    <factor>-75</factor>
+    <axis> <x1-m>-1.4</x1-m> <y1-m>-0.554</y1-m> <z1-m>-0.507</z1-m> <x2-m>-1.4</x2-m> <y2-m>-0.317</y2-m> <z2-m>0.609</z2-m> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Tuer_R</object-name>
+    <object-name>Tuer_R_Glas</object-name>
+    <object-name>Tuer_R_Griff</object-name>
+    <object-name>Tuer_R_Armlehne</object-name>
+    <object-name>Tuer_R_Polster</object-name>
+    <object-name>Tuer_R_Tasche</object-name>
+    <object-name>Tuer_R_Innengriff</object-name>
+    <object-name>Tuer_R_Innengriff_Mulde</object-name>
+    <object-name>Tuer_R_Streifen</object-name>
+    <property>/sim/model/door-positions/tuer-r/position-norm</property>
+    <factor>75</factor>
+    <axis> <x1-m>-1.4</x1-m> <y1-m>0.554</y1-m> <z1-m>-0.507</z1-m> <x2-m>-1.4</x2-m> <y2-m>0.317</y2-m> <z2-m>0.609</z2-m> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Frachttuer_R</object-name>
+    <object-name>Frachttuer_R_Glas</object-name>
+    <object-name>Frachttuer_R_Griff</object-name>
+    <object-name>Frachttuer_R_Streifen</object-name>
+    <property>/sim/model/door-positions/frachttuer-r/position-norm</property>
+    <factor>-75</factor>
+    <axis> <x1-m>1.000</x1-m> <y1-m>0.538</y1-m> <z1-m>-0.507</z1-m> <x2-m>1.000</x2-m> <y2-m>0.501</y2-m> <z2-m>0.608</z2-m> </axis>
+  </animation>
+  <!-- Nose wheel steering: fork, piston, torque link and wheel about the strut axis, steering-norm x max_steer 10° -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Bugrad</object-name> <object-name>Bugrad_Achse</object-name> <object-name>Bugrad_Nabe</object-name>
+    <object-name>Bugbein_Gabel_L</object-name> <object-name>Bugbein_Gabel_R</object-name>
+    <object-name>Bugbein_Gabelkopf</object-name> <object-name>Bugbein_Kolben</object-name>
+    <object-name>Bugbein_Schere_oben</object-name> <object-name>Bugbein_Schere_unten</object-name>
+    <property>/gear/gear[0]/steering-norm</property>
+    <factor>10</factor>
+    <axis> <x1-m>-1.80</x1-m> <y1-m>0</y1-m> <z1-m>-0.62</z1-m> <x2-m>-1.669</x2-m> <y2-m>0</y2-m> <z2-m>-1.806</z2-m> </axis>
+  </animation>
+  <!-- Gear compression (27.11.2026): wheels/fork/piston follow the JSBSim strut compression, otherwise the nose wheel
+       sinks ~8 cm into the ground (mains ~3 cm) -->
+  <animation>
+    <type>translate</type>
+    <object-name>Bugrad</object-name> <object-name>Bugrad_Achse</object-name> <object-name>Bugrad_Nabe</object-name>
+    <object-name>Bugbein_Gabel_L</object-name> <object-name>Bugbein_Gabel_R</object-name>
+    <object-name>Bugbein_Gabelkopf</object-name> <object-name>Bugbein_Kolben</object-name>
+    <object-name>Bugbein_Schere_unten</object-name>
+    <property>/gear/gear[0]/compression-m</property>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Rad_L</object-name> <object-name>Radnabe_L</object-name> <object-name>Achse_L</object-name> <object-name>Bremssattel_L</object-name>
+    <property>/gear/gear[1]/compression-m</property>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Rad_R</object-name> <object-name>Radnabe_R</object-name> <object-name>Achse_R</object-name> <object-name>Bremssattel_R</object-name>
+    <property>/gear/gear[2]/compression-m</property>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <!-- Exterior lights: lenses glow (2024.1 material, next pbr), plus generic lights from FGData
+       (halo + light source). Strobe/beacon timed via aircraft.light (tx1-set.xml). Keys: O navigation lights,
+       K beacon, Ctrl+K strobes, L landing light, Ctrl+L taxi light -->
+  <effect>
+    <inherits-from>Aircraft/Toczler-TX1/Models/Effects/licht</inherits-from>
+    <object-name>Positionslicht_L</object-name> <object-name>Positionslicht_R</object-name> <object-name>Hecklicht</object-name>
+    <object-name>Blitzlicht_L</object-name> <object-name>Blitzlicht_R</object-name> <object-name>Leitwerkslicht</object-name>
+    <object-name>Scheinwerfer_L</object-name> <object-name>Scheinwerfer_R</object-name>
+  </effect>
+  <animation>
+    <type>material</type>
+    <object-name>Positionslicht_L</object-name>
+    <condition> <property>/controls/lighting/nav-lights</property> </condition>
+    <emission> <red>1.0</red> <green>0.05</green> <blue>0.05</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Positionslicht_L</object-name>
+    <emissive-factor>
+      <red><property>/controls/lighting/nav-lights</property><scale>3.00</scale></red>
+      <green><property>/controls/lighting/nav-lights</property><scale>0.15</scale></green>
+      <blue><property>/controls/lighting/nav-lights</property><scale>0.15</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Positionslicht_R</object-name>
+    <condition> <property>/controls/lighting/nav-lights</property> </condition>
+    <emission> <red>0.05</red> <green>1.0</green> <blue>0.1</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Positionslicht_R</object-name>
+    <emissive-factor>
+      <red><property>/controls/lighting/nav-lights</property><scale>0.15</scale></red>
+      <green><property>/controls/lighting/nav-lights</property><scale>3.00</scale></green>
+      <blue><property>/controls/lighting/nav-lights</property><scale>0.30</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Hecklicht</object-name>
+    <condition> <property>/controls/lighting/nav-lights</property> </condition>
+    <emission> <red>1.0</red> <green>1.0</green> <blue>0.95</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Hecklicht</object-name>
+    <emissive-factor>
+      <red><property>/controls/lighting/nav-lights</property><scale>3.00</scale></red>
+      <green><property>/controls/lighting/nav-lights</property><scale>3.00</scale></green>
+      <blue><property>/controls/lighting/nav-lights</property><scale>2.85</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Blitzlicht_L</object-name>
+    <object-name>Blitzlicht_R</object-name>
+    <condition> <property>/sim/model/lights/strobe/state</property> </condition>
+    <emission> <red>1.0</red> <green>1.0</green> <blue>1.0</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Blitzlicht_L</object-name>
+    <object-name>Blitzlicht_R</object-name>
+    <emissive-factor>
+      <red><property>/sim/model/lights/strobe/state</property><scale>3.00</scale></red>
+      <green><property>/sim/model/lights/strobe/state</property><scale>3.00</scale></green>
+      <blue><property>/sim/model/lights/strobe/state</property><scale>3.00</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Leitwerkslicht</object-name>
+    <condition> <property>/sim/model/lights/beacon/state</property> </condition>
+    <emission> <red>1.0</red> <green>0.1</green> <blue>0.05</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Leitwerkslicht</object-name>
+    <emissive-factor>
+      <red><property>/sim/model/lights/beacon/state</property><scale>3.00</scale></red>
+      <green><property>/sim/model/lights/beacon/state</property><scale>0.30</scale></green>
+      <blue><property>/sim/model/lights/beacon/state</property><scale>0.15</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Scheinwerfer_L</object-name>
+    <condition> <property>/controls/lighting/landing-lights</property> </condition>
+    <emission> <red>1.0</red> <green>1.0</green> <blue>0.9</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Scheinwerfer_L</object-name>
+    <emissive-factor>
+      <red><property>/controls/lighting/landing-lights</property><scale>3.00</scale></red>
+      <green><property>/controls/lighting/landing-lights</property><scale>3.00</scale></green>
+      <blue><property>/controls/lighting/landing-lights</property><scale>2.70</scale></blue>
+    </emissive-factor>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Scheinwerfer_R</object-name>
+    <condition> <property>/controls/lighting/taxi-light</property> </condition>
+    <emission> <red>1.0</red> <green>1.0</green> <blue>0.9</blue> </emission>
+  </animation>
+  <animation>
+    <type>pbr</type>
+    <object-name>Scheinwerfer_R</object-name>
+    <emissive-factor>
+      <red><property>/controls/lighting/taxi-light</property><scale>3.00</scale></red>
+      <green><property>/controls/lighting/taxi-light</property><scale>3.00</scale></green>
+      <blue><property>/controls/lighting/taxi-light</property><scale>2.70</scale></blue>
+    </emissive-factor>
+  </animation>
+  <model>
+    <name>Navlicht_links</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/controls/lighting/nav-lights</power-source> <name>Navlicht_links</name> 
+      <ambient> <r>0.6</r> <g>0</g> <b>0</b> </ambient>
+      <specular> <r>1</r> <g>0.2</g> <b>0.2</b> </specular>
+      <range-m>40</range-m>
+    </params> </overlay>
+    <offsets> <x-m>-0.22</x-m> <y-m>-7.8</y-m> <z-m>0.81</z-m> </offsets>
+  </model>
+  <model>
+    <name>Navlicht_rechts</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/controls/lighting/nav-lights</power-source> <name>Navlicht_rechts</name> 
+      <ambient> <r>0</r> <g>0.6</g> <b>0.1</b> </ambient>
+      <specular> <r>0.2</r> <g>1</g> <b>0.3</b> </specular>
+      <range-m>40</range-m>
+    </params> </overlay>
+    <offsets> <x-m>-0.22</x-m> <y-m>7.8</y-m> <z-m>0.81</z-m> </offsets>
+  </model>
+  <model>
+    <name>Navlicht_heck</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/controls/lighting/nav-lights</power-source> <name>Navlicht_heck</name> 
+      <ambient> <r>0.5</r> <g>0.5</g> <b>0.5</b> </ambient>
+      <specular> <r>1</r> <g>1</g> <b>1</b> </specular>
+      <range-m>40</range-m>
+    </params> </overlay>
+    <offsets> <x-m>6.55</x-m> <y-m>0</y-m> <z-m>0.52</z-m> </offsets>
+  </model>
+  <model>
+    <name>Blitz_links</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/sim/model/lights/strobe/state</power-source> <name>Blitz_links</name> 
+      <ambient> <r>0.8</r> <g>0.8</g> <b>0.8</b> </ambient>
+      <specular> <r>1</r> <g>1</g> <b>1</b> </specular>
+      <range-m>60</range-m>
+    </params> </overlay>
+    <offsets> <x-m>0.88</x-m> <y-m>-7.8</y-m> <z-m>0.81</z-m> </offsets>
+  </model>
+  <model>
+    <name>Blitz_rechts</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/sim/model/lights/strobe/state</power-source> <name>Blitz_rechts</name> 
+      <ambient> <r>0.8</r> <g>0.8</g> <b>0.8</b> </ambient>
+      <specular> <r>1</r> <g>1</g> <b>1</b> </specular>
+      <range-m>60</range-m>
+    </params> </overlay>
+    <offsets> <x-m>0.88</x-m> <y-m>7.8</y-m> <z-m>0.81</z-m> </offsets>
+  </model>
+  <model>
+    <name>Beacon</name>
+    <path>Aircraft/Generic/pointlight.xml</path>
+    <overlay> <params>
+      <power-source>/sim/model/lights/beacon/state</power-source> <name>Beacon</name> 
+      <ambient> <r>0.7</r> <g>0.05</g> <b>0</b> </ambient>
+      <specular> <r>1</r> <g>0.2</g> <b>0.1</b> </specular>
+      <range-m>50</range-m>
+    </params> </overlay>
+    <offsets> <x-m>5.25</x-m> <y-m>0</y-m> <z-m>2.21</z-m> </offsets>
+  </model>
+  <model>
+    <name>Landelicht</name>
+    <path>Aircraft/Generic/spotlight.xml</path>
+    <overlay> <params>
+      <power-source>/controls/lighting/landing-lights</power-source> <name>Landelicht</name> <direction> <x>-1</x> <y>0</y> <z>-0.08</z> </direction>
+      <ambient> <r>0.6</r> <g>0.6</g> <b>0.55</b> </ambient>
+      <specular> <r>1</r> <g>1</g> <b>0.95</b> </specular>
+      <range-m>400</range-m> <spot-cutoff>18</spot-cutoff> <spot-exponent>12</spot-exponent> <attenuation> <c>1.0</c> <l>0.002</l> <q>0.00002</q> </attenuation>
+    </params> </overlay>
+    <offsets> <x-m>-0.5</x-m> <y-m>-2.4</y-m> <z-m>0.8</z-m> </offsets>
+  </model>
+  <model>
+    <name>Rolllicht</name>
+    <path>Aircraft/Generic/spotlight.xml</path>
+    <overlay> <params>
+      <power-source>/controls/lighting/taxi-light</power-source> <name>Rolllicht</name> <direction> <x>-1</x> <y>0.15</y> <z>-0.25</z> </direction>
+      <ambient> <r>0.6</r> <g>0.6</g> <b>0.55</b> </ambient>
+      <specular> <r>1</r> <g>1</g> <b>0.95</b> </specular>
+      <range-m>120</range-m> <spot-cutoff>35</spot-cutoff> <spot-exponent>6</spot-exponent> <attenuation> <c>1.0</c> <l>0.01</l> <q>0.0003</q> </attenuation>
+    </params> </overlay>
+    <offsets> <x-m>-0.5</x-m> <y-m>2.4</y-m> <z-m>0.8</z-m> </offsets>
+  </model>
+  <!-- next: light sources of the lamps directly as animation "light" (the generic models create none in next,
+       /sim/debug/show-light-volumes showed nothing) -->
+  <animation>
+    <type>light</type>
+    <light-type>spot</light-type>
+    <name>tx1-landelicht</name>
+    <object-name>Scheinwerfer_L</object-name>
+    <nopreview/>
+    <position> <x>-0.5</x> <y>-2.4</y> <z>0.8</z> </position>
+    <direction> <x>-1.0</x> <y>0.0</y> <z>-0.1</z> </direction>
+    <ambient> <r>0.0</r> <g>0.0</g> <b>0.0</b> <a>1.0</a> </ambient>
+    <diffuse> <r>1.0</r> <g>0.97</g> <b>0.9</b> <a>1.0</a> </diffuse>
+    <specular> <r>1.0</r> <g>0.97</g> <b>0.9</b> <a>1.0</a> </specular>
+    <color> <r>1.0</r> <g>0.97</g> <b>0.9</b> </color>
+    <intensity>20000</intensity>
+    <range-m>400</range-m>
+    <priority>high</priority>
+    <dim-factor> <property>controls/lighting/landing-lights</property> </dim-factor>
+    <exponent>10</exponent>
+    <spot-exponent>10</spot-exponent>
+    <cutoff>14</cutoff>
+    <spot-cutoff>14</spot-cutoff>
+    <attenuation> <c>1.0</c> <l>0.002</l> <q>0.00002</q> </attenuation>
+    <near-m>0.2</near-m>
+    <far-m>400</far-m>
+  </animation>
+  <animation>
+    <type>light</type>
+    <light-type>spot</light-type>
+    <name>tx1-rolllicht</name>
+    <object-name>Scheinwerfer_R</object-name>
+    <nopreview/>
+    <position> <x>-0.5</x> <y>2.4</y> <z>0.8</z> </position>
+    <direction> <x>-1.0</x> <y>0.15</y> <z>-0.3</z> </direction>
+    <ambient> <r>0.0</r> <g>0.0</g> <b>0.0</b> <a>1.0</a> </ambient>
+    <diffuse> <r>1.0</r> <g>0.97</g> <b>0.9</b> <a>1.0</a> </diffuse>
+    <specular> <r>1.0</r> <g>0.97</g> <b>0.9</b> <a>1.0</a> </specular>
+    <color> <r>1.0</r> <g>0.97</g> <b>0.9</b> </color>
+    <intensity>1500</intensity>
+    <range-m>120</range-m>
+    <priority>high</priority>
+    <dim-factor> <property>controls/lighting/taxi-light</property> </dim-factor>
+    <exponent>5</exponent>
+    <spot-exponent>5</spot-exponent>
+    <cutoff>32</cutoff>
+    <spot-cutoff>32</spot-cutoff>
+    <attenuation> <c>1.0</c> <l>0.002</l> <q>0.00002</q> </attenuation>
+    <near-m>0.2</near-m>
+    <far-m>120</far-m>
+  </animation>
+  <!-- Garmin G1000 (FG1000 from FGData): three GDU-1045 on the panel (panel front x -1.59; the GDU case is only 9 mm deep, at -1.598 it was inside the panel), Nasal/g1000.nas -->
+  <model>
+    <name>gdu1</name>  <!-- left PFD -->
+    <path>GDU/GDU-1045.1.xml</path>
+    <offsets> <x-m>-1.588</x-m> <y-m>-0.36</y-m> <z-m>0.06</z-m> </offsets>
+  </model>
+  <model>
+    <name>gdu2</name>  <!-- MFD -->
+    <path>GDU/GDU-1045.2.xml</path>
+    <offsets> <x-m>-1.588</x-m> <y-m>0.0</y-m> <z-m>0.06</z-m> </offsets>
+  </model>
+  <model>
+    <name>gdu3</name>  <!-- right PFD -->
+    <path>GDU/GDU-1045.3.xml</path>
+    <offsets> <x-m>-1.588</x-m> <y-m>0.36</y-m> <z-m>0.06</z-m> </offsets>
+  </model>
+
+  <!-- Standby instruments (27.11.2026): airspeed, attitude, altimeter (dial texture tx1_reserve.png).
+       Pilot looks along -x, so clockwise = negative rotation about +x -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Reserve_0_Zeiger</object-name>
+    <property>/instrumentation/airspeed-indicator/indicated-speed-kt</property>
+    <interpolation> <entry><ind>0</ind><dep>0</dep></entry> <entry><ind>200</ind><dep>-330</dep></entry> </interpolation>
+    <center> <x-m>-1.585</x-m> <y-m>-0.42</y-m> <z-m>-0.115</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Reserve_2_Zeiger</object-name>
+    <property>/instrumentation/altimeter/indicated-altitude-ft</property>
+    <factor>-0.36</factor>
+    <center> <x-m>-1.585</x-m> <y-m>-0.02</y-m> <z-m>-0.115</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Reserve_2_Zeiger_kurz</object-name>
+    <property>/instrumentation/altimeter/indicated-altitude-ft</property>
+    <factor>-0.036</factor>
+    <center> <x-m>-1.585</x-m> <y-m>-0.02</y-m> <z-m>-0.115</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>textranslate</type>
+    <object-name>Reserve_1_Karte</object-name>
+    <property>/instrumentation/attitude-indicator/indicated-pitch-deg</property>
+    <factor>0.0039</factor>
+    <min>-0.115</min> <max>0.115</max>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Reserve_1_Karte</object-name>
+    <property>/instrumentation/attitude-indicator/indicated-roll-deg</property>
+    <factor>1</factor>
+    <center> <x-m>-1.585</x-m> <y-m>-0.22</y-m> <z-m>-0.115</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+
+  <!-- Cockpit controls move with the simulation (27.11.2026). Conventions: elevator + = push (yoke forward, -x);
+       aileron + = roll right (yoke clockwise seen by the pilot = negative about +x); rudder + = right pedal forward.
+       Levers pivot at their base about +y: negative angle = tip forward -->
+  <animation>
+    <type>translate</type>
+    <object-name>Steuerhorn_L</object-name> <object-name>Steuerhorn_L_Nabe</object-name>
+    <object-name>Steuergriff_La</object-name> <object-name>Steuergriff_Lb</object-name> <object-name>Steuerhorn_L_Emblem</object-name> <object-name>Steuergriff_L_AP</object-name> <object-name>Steuergriff_L_Trimm</object-name> <object-name>Steuersaeule_L</object-name>
+    <property>/controls/flight/elevator</property>
+    <factor>-0.06</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Steuerhorn_L</object-name> <object-name>Steuerhorn_L_Nabe</object-name>
+    <object-name>Steuergriff_La</object-name> <object-name>Steuergriff_Lb</object-name> <object-name>Steuerhorn_L_Emblem</object-name> <object-name>Steuergriff_L_AP</object-name> <object-name>Steuergriff_L_Trimm</object-name>
+    <property>/controls/flight/aileron</property>
+    <factor>-45</factor>
+    <center> <x-m>-1.40</x-m> <y-m>-0.33</y-m> <z-m>-0.08</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Steuerhorn_R</object-name> <object-name>Steuerhorn_R_Nabe</object-name>
+    <object-name>Steuergriff_Ra</object-name> <object-name>Steuergriff_Rb</object-name> <object-name>Steuerhorn_R_Emblem</object-name> <object-name>Steuergriff_R_AP</object-name> <object-name>Steuergriff_R_Trimm</object-name> <object-name>Steuersaeule_R</object-name>
+    <property>/controls/flight/elevator</property>
+    <factor>-0.06</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Steuerhorn_R</object-name> <object-name>Steuerhorn_R_Nabe</object-name>
+    <object-name>Steuergriff_Ra</object-name> <object-name>Steuergriff_Rb</object-name> <object-name>Steuerhorn_R_Emblem</object-name> <object-name>Steuergriff_R_AP</object-name> <object-name>Steuergriff_R_Trimm</object-name>
+    <property>/controls/flight/aileron</property>
+    <factor>-45</factor>
+    <center> <x-m>-1.40</x-m> <y-m>0.33</y-m> <z-m>-0.08</z-m> </center>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Pedal_L0</object-name> <object-name>Pedal_L0_Bremse</object-name> <object-name>Pedal_L0_Arm</object-name> <object-name>Pedal_L0_Profil</object-name>
+    <property>/controls/flight/rudder</property>
+    <factor>0.05</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Pedal_L1</object-name> <object-name>Pedal_L1_Bremse</object-name> <object-name>Pedal_L1_Arm</object-name> <object-name>Pedal_L1_Profil</object-name>
+    <property>/controls/flight/rudder</property>
+    <factor>-0.05</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Pedal_R0</object-name> <object-name>Pedal_R0_Bremse</object-name> <object-name>Pedal_R0_Arm</object-name> <object-name>Pedal_R0_Profil</object-name>
+    <property>/controls/flight/rudder</property>
+    <factor>0.05</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Pedal_R1</object-name> <object-name>Pedal_R1_Bremse</object-name> <object-name>Pedal_R1_Arm</object-name> <object-name>Pedal_R1_Profil</object-name>
+    <property>/controls/flight/rudder</property>
+    <factor>-0.05</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hebel_Leistung</object-name> <object-name>Hebel_Leistung_Knauf</object-name> <object-name>Hebel_Leistung_Hals</object-name>
+    <property>/controls/engines/engine[0]/throttle</property>
+    <interpolation> <entry><ind>0</ind><dep>15</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.40</x-m> <y-m>-0.055</y-m> <z-m>-0.33</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hebel_Propeller</object-name> <object-name>Hebel_Propeller_Knauf</object-name>
+    <property>/controls/engines/engine[0]/propeller-pitch</property>
+    <interpolation> <entry><ind>0</ind><dep>15</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.40</x-m> <y-m>0.0</y-m> <z-m>-0.33</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hebel_Condition</object-name> <object-name>Hebel_Condition_Knauf</object-name>
+    <property>/controls/engines/engine[0]/cutoff</property>
+    <factor>20</factor>
+    <center> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.33</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hebel_Condition</object-name> <object-name>Hebel_Condition_Knauf</object-name>
+    <property>/controls/engines/engine[0]/condition</property>
+    <interpolation> <entry><ind>0</ind><dep>5</dep></entry> <entry><ind>1</ind><dep>-20</dep></entry> </interpolation>
+    <center> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.33</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Hebel_Klappen</object-name> <object-name>Hebel_Klappen_Griff</object-name>
+    <property>/controls/flight/flaps</property>
+    <factor>35</factor>
+    <center> <x-m>-1.21</x-m> <y-m>0.08</y-m> <z-m>-0.30</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Trimmrad</object-name>
+    <property>/controls/flight/elevator-trim</property>
+    <factor>300</factor>
+    <center> <x-m>-1.20</x-m> <y-m>-0.10</y-m> <z-m>-0.30</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <!-- Elevator trim indicator next to the wheel (28.11.2026): +trim = nose down = pointer forward -->
+  <animation>
+    <type>translate</type>
+    <object-name>Trimm_Zeiger</object-name>
+    <property>/controls/flight/elevator-trim</property>
+    <factor>-0.05</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+
+  <!-- Rudder trim knob on the console (28.11.2026): left click = trim left, middle/right click = trim right, wheel = fine -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Rudertrimm_Knopf</object-name> <object-name>Rudertrimm_Strich</object-name>
+    <property>/controls/flight/rudder-trim</property>
+    <factor>-120</factor>
+    <center> <x-m>-1.245</x-m> <y-m>0.0</y-m> <z-m>-0.22</z-m> </center>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Rudertrimm_Knopf</object-name> <object-name>Rudertrimm_Strich</object-name>
+    <action> <button>0</button> <repeatable>true</repeatable> <interval-sec>0.1</interval-sec>
+      <binding> <command>property-adjust</command> <property>/controls/flight/rudder-trim</property>
+        <step>-0.02</step> <min>-1</min> <max>1</max> </binding> </action>
+    <action> <button>1</button> <button>2</button> <repeatable>true</repeatable> <interval-sec>0.1</interval-sec>
+      <binding> <command>property-adjust</command> <property>/controls/flight/rudder-trim</property>
+        <step>0.02</step> <min>-1</min> <max>1</max> </binding> </action>
+    <action> <button>3</button>
+      <binding> <command>property-adjust</command> <property>/controls/flight/rudder-trim</property>
+        <step>-0.01</step> <min>-1</min> <max>1</max> </binding> </action>
+    <action> <button>4</button>
+      <binding> <command>property-adjust</command> <property>/controls/flight/rudder-trim</property>
+        <step>0.01</step> <min>-1</min> <max>1</max> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-rudertrimm</tooltip-id> <label>RUDDER TRIM: %+.2f</label>
+      <property>/controls/flight/rudder-trim</property> </binding> </hovered>
+  </animation>
+
+  <!-- Switch panel (since 28.11.2026 overhead console, levers point down, ON = tipped aft toward the pilot), parking brake, fuel selector, compass (27.11.2026). Switches: click toggles /tx1/schalter/<name>
+       (logic in Nasal/elektrik.nas); lever tips up (ON) / down (OFF), pivot at the nut, about +y -->
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_batt</object-name>
+    <property>/tx1/schalter/batt</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>-0.1174</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_batt</object-name> <object-name>Schalter_batt_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/batt</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-batt</tooltip-id> <label>BATT: %s</label>
+      <property>/tx1/schalter/batt</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_gen</object-name>
+    <property>/tx1/schalter/gen</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>-0.0727</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_gen</object-name> <object-name>Schalter_gen_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/gen</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-gen</tooltip-id> <label>GEN: %s</label>
+      <property>/tx1/schalter/gen</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_avionics</object-name>
+    <property>/tx1/schalter/avionics</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>-0.0280</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_avionics</object-name> <object-name>Schalter_avionics_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/avionics</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-avionics</tooltip-id> <label>AVIONICS: %s</label>
+      <property>/tx1/schalter/avionics</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_fuelpump</object-name>
+    <property>/tx1/schalter/fuelpump</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>0.0280</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_fuelpump</object-name> <object-name>Schalter_fuelpump_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/fuelpump</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-fuelpump</tooltip-id> <label>FUELPUMP: %s</label>
+      <property>/tx1/schalter/fuelpump</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_ignition</object-name>
+    <property>/tx1/schalter/ignition</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>0.0727</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_ignition</object-name> <object-name>Schalter_ignition_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/ignition</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-ignition</tooltip-id> <label>IGNITION: %s</label>
+      <property>/tx1/schalter/ignition</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_starter</object-name>
+    <property>/tx1/schalter/starter</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.0389</x-m> <y-m>0.1174</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_starter</object-name> <object-name>Schalter_starter_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/starter</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-starter</tooltip-id> <label>STARTER: %s</label>
+      <property>/tx1/schalter/starter</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_beacon</object-name>
+    <property>/tx1/schalter/beacon</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>-0.1174</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_beacon</object-name> <object-name>Schalter_beacon_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/beacon</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-beacon</tooltip-id> <label>BEACON: %s</label>
+      <property>/tx1/schalter/beacon</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_nav</object-name>
+    <property>/tx1/schalter/nav</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>-0.0727</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_nav</object-name> <object-name>Schalter_nav_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/nav</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-nav</tooltip-id> <label>NAV: %s</label>
+      <property>/tx1/schalter/nav</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_strobe</object-name>
+    <property>/tx1/schalter/strobe</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>-0.0280</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_strobe</object-name> <object-name>Schalter_strobe_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/strobe</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-strobe</tooltip-id> <label>STROBE: %s</label>
+      <property>/tx1/schalter/strobe</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_landing</object-name>
+    <property>/tx1/schalter/landing</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>0.0166</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_landing</object-name> <object-name>Schalter_landing_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/landing</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-landing</tooltip-id> <label>LANDING: %s</label>
+      <property>/tx1/schalter/landing</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_taxi</object-name>
+    <property>/tx1/schalter/taxi</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>0.0613</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_taxi</object-name> <object-name>Schalter_taxi_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/taxi</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-taxi</tooltip-id> <label>TAXI: %s</label>
+      <property>/tx1/schalter/taxi</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Schalter_pitot</object-name>
+    <property>/tx1/schalter/pitot</property>
+    <interpolation> <entry><ind>0</ind><dep>25</dep></entry> <entry><ind>1</ind><dep>-25</dep></entry> </interpolation>
+    <center> <x-m>-1.1255</x-m> <y-m>0.1174</y-m> <z-m>0.6120</z-m> </center>
+    <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Schalter_pitot</object-name> <object-name>Schalter_pitot_Mutter</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/schalter/pitot</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-pitot</tooltip-id> <label>PITOT: %s</label>
+      <property>/tx1/schalter/pitot</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>translate</type>
+    <object-name>Feststellbremse_Schaft</object-name> <object-name>Feststellbremse_Griff</object-name>
+    <property>/controls/gear/brake-parking</property>
+    <factor>0.03</factor>
+    <axis> <x>1</x> <y>0</y> <z>0</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Feststellbremse_Griff</object-name> <object-name>Feststellbremse_Schaft</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/controls/gear/brake-parking</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-parkbrake</tooltip-id> <label>Parking brake: %s</label>
+      <property>/controls/gear/brake-parking</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Tankwahl_Zeiger</object-name>
+    <property>/tx1/tankwahl</property>
+    <factor>90</factor>
+    <center> <x-m>-1.13</x-m> <y-m>0</y-m> <z-m>-0.2215</z-m> </center>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <animation>
+    <type>pick</type>
+    <object-name>Tankwahl_Zeiger</object-name> <object-name>Tankwahl_Nabe</object-name> <object-name>Tankwahl_Schild</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>nasal</command> <script>tx1_elektrik.tankwahl_weiter()</script> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-fuel</tooltip-id> <label>Fuel selector (click: next)</label> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>rotate</type>
+    <object-name>Kompass_Rose</object-name>
+    <property>/instrumentation/magnetic-compass/indicated-heading-deg</property>
+    <factor>1</factor>
+    <center> <x-m>-1.445</x-m> <y-m>0</y-m> <z-m>0.555</z-m> </center>
+    <axis> <x>0</x> <y>0</y> <z>1</z> </axis>
+  </animation>
+  <!-- Checklist marker (Help - Checklists, "?" button) -->
+  <model>
+    <path>Aircraft/Generic/marker.xml</path>
+  </model>
+
+  <!-- Instrument and placard lighting (28.11.2026): on with power + NAV switch (Nasal/elektrik.nas -> panel-norm) -->
+  <animation>
+    <type>material</type>
+    <object-name>Reserve_0_Blatt</object-name>
+    <object-name>Reserve_2_Blatt</object-name>
+    <object-name>Reserve_1_Skala</object-name>
+    <object-name>Schalterleiste_Schild</object-name>
+    <object-name>Kulisse_Schild</object-name>
+    <object-name>Klappen_Skala</object-name>
+    <object-name>Trimm_Anzeige</object-name>
+    <object-name>Tankwahl_Schild</object-name>
+    <object-name>Feststellbremse_Schild</object-name>
+    <object-name>Kompass_Rose</object-name>
+    <object-name>Schild_Grenzen</object-name>
+    <object-name>Schild_Kennzeichen</object-name>
+    <object-name>Schild_Hinweis</object-name>
+    <emission>
+      <red>0.55</red> <green>0.50</green> <blue>0.40</blue>
+      <factor-prop>/controls/lighting/panel-norm</factor-prop>
+    </emission>
+  </animation>
+
+  <!-- Reading light L in the overhead console (28.11.2026): click toggles /tx1/lights/reading-l, needs bus power -->
+  <animation>
+    <type>pick</type>
+    <object-name>Leselampe_L</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/lights/reading-l</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-lese-L</tooltip-id> <label>READING LIGHT: %s</label>
+      <property>/tx1/lights/reading-l</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Leselampe_L</object-name>
+    <condition>
+      <and>
+        <property>/tx1/lights/reading-l</property>
+        <greater-than> <property>/tx1/electrical/bus-volts</property> <value>20</value> </greater-than>
+      </and>
+    </condition>
+    <emission> <red>1.0</red> <green>0.92</green> <blue>0.75</blue> </emission>
+  </animation>
+
+  <!-- Reading light R in the overhead console (28.11.2026): click toggles /tx1/lights/reading-r, needs bus power -->
+  <animation>
+    <type>pick</type>
+    <object-name>Leselampe_R</object-name>
+    <action> <button>0</button> <repeatable>false</repeatable>
+      <binding> <command>property-toggle</command> <property>/tx1/lights/reading-r</property> </binding> </action>
+    <hovered> <binding> <command>set-tooltip</command> <tooltip-id>tx1-lese-R</tooltip-id> <label>READING LIGHT: %s</label>
+      <property>/tx1/lights/reading-r</property> <mapping>on-off</mapping> </binding> </hovered>
+  </animation>
+  <animation>
+    <type>material</type>
+    <object-name>Leselampe_R</object-name>
+    <condition>
+      <and>
+        <property>/tx1/lights/reading-r</property>
+        <greater-than> <property>/tx1/electrical/bus-volts</property> <value>20</value> </greater-than>
+      </and>
+    </condition>
+    <emission> <red>1.0</red> <green>0.92</green> <blue>0.75</blue> </emission>
+  </animation>
+
+</PropertyList>

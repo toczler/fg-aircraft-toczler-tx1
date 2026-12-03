@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light lenses of the TX-1: glow in next via pbr/emissive-factor (animation in tx1-model.xml),
+     without normal/ORM texture. 2024.1: model-default, glow via the material animation. -->
+<PropertyList>
+  <name>Aircraft/Toczler-TX1/Models/Effects/licht</name>
+  <inherits-from>Aircraft/Toczler-TX1/Models/Effects/cockpit-metall</inherits-from>
+  <parameters>
+    <texture n="1"><type>null-normalmap</type></texture>
+    <texture n="2"><type>white</type></texture>
+    <metallic-factor type="float">0.0</metallic-factor>
+    <roughness-factor type="float">0.25</roughness-factor>
+  </parameters>
+</PropertyList>

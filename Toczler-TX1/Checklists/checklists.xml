@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Toczler TX-1 checklists (own wording for this aircraft, not taken from any manufacturer handbook).
+     Conditions tick items off automatically; markers point at the control (model coordinates). -->
+<PropertyList>
+  <checklist>
+    <title>Before Starting Engine</title>
+    <item>
+      <name>Parking brake</name>
+      <value>SET</value>
+      <condition><property>/controls/gear/brake-parking</property></condition>
+      <marker> <x-m>-1.56</x-m> <y-m>-0.14</y-m> <z-m>-0.30</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Fuel selector</name>
+      <value>BOTH</value>
+      <condition><equals><property>/tx1/tankwahl</property><value>2</value></equals></condition>
+      <marker> <x-m>-1.13</x-m> <y-m>0.0</y-m> <z-m>-0.21</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Power lever</name>
+      <value>IDLE</value>
+      <condition><less-than><property>/controls/engines/engine[0]/throttle</property><value>0.05</value></less-than></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>-0.055</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Propeller lever</name>
+      <value>FULL FORWARD</value>
+      <condition><greater-than><property>/controls/engines/engine[0]/propeller-pitch</property><value>0.95</value></greater-than></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.0</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Condition lever</name>
+      <value>CUT-OFF</value>
+      <condition><property>/controls/engines/engine[0]/cutoff</property></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.121</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Battery</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/batt</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Beacon</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/beacon</property></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>-0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Avionics</name>
+      <value>OFF (during start)</value>
+      <condition><not><property>/tx1/schalter/avionics</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Engine Start</title>
+    <item>
+      <name>Fuel pump</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/fuelpump</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Ignition</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/ignition</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Starter</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/starter</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Condition lever (Ng above 12 %)</name>
+      <value>LOW IDLE</value>
+      <condition><not><property>/controls/engines/engine[0]/cutoff</property></not></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.121</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>ITT / Ng</name>
+      <value>MONITOR (MFD)</value>
+      <marker> <x-m>-1.58</x-m> <y-m>-0.09</y-m> <z-m>0.06</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Starter (Ng above 50 %)</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/starter</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Ignition</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/ignition</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Generator</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/gen</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Avionics</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/avionics</property></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Navigation lights</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/nav</property></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>-0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Before Takeoff</title>
+    <item>
+      <name>Flight controls</name>
+      <value>FREE AND CORRECT</value>
+      <marker> <x-m>-1.4</x-m> <y-m>-0.33</y-m> <z-m>-0.05</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Elevator trim</name>
+      <value>TAKEOFF</value>
+      <condition><and><greater-than><property>/controls/flight/elevator-trim</property><value>-0.3</value></greater-than><less-than><property>/controls/flight/elevator-trim</property><value>0.1</value></less-than></and></condition>
+      <marker> <x-m>-1.2</x-m> <y-m>-0.1</y-m> <z-m>-0.3</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Flaps</name>
+      <value>20° (STOL: 30°)</value>
+      <condition><greater-than><property>/controls/flight/flaps</property><value>0.2</value></greater-than></condition>
+      <marker> <x-m>-1.206</x-m> <y-m>0.08</y-m> <z-m>-0.174</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Altimeter</name>
+      <value>SET</value>
+      <marker> <x-m>-1.58</x-m> <y-m>-0.02</y-m> <z-m>-0.115</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Compass</name>
+      <value>CHECK against heading</value>
+      <marker> <x-m>-1.43</x-m> <y-m>0.0</y-m> <z-m>0.555</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Condition lever</name>
+      <value>HIGH IDLE</value>
+      <condition><greater-than><property>/controls/engines/engine[0]/condition</property><value>0.9</value></greater-than></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.121</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Pitot heat</name>
+      <value>AS REQUIRED</value>
+      <marker> <x-m>-1.125</x-m> <y-m>0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Strobe and landing lights</name>
+      <value>ON</value>
+      <condition><and><property>/tx1/schalter/strobe</property><property>/tx1/schalter/landing</property></and></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>-0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Parking brake</name>
+      <value>RELEASE</value>
+      <condition><not><property>/controls/gear/brake-parking</property></not></condition>
+      <marker> <x-m>-1.56</x-m> <y-m>-0.14</y-m> <z-m>-0.30</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Climb and Cruise</title>
+    <item>
+      <name>Flaps</name>
+      <value>UP</value>
+      <condition><less-than><property>/controls/flight/flaps</property><value>0.05</value></less-than></condition>
+      <marker> <x-m>-1.206</x-m> <y-m>0.08</y-m> <z-m>-0.174</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Power</name>
+      <value>SET</value>
+      <marker> <x-m>-1.40</x-m> <y-m>-0.055</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Propeller</name>
+      <value>SET</value>
+      <marker> <x-m>-1.40</x-m> <y-m>0.0</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Landing light</name>
+      <value>OFF above 3000 ft</value>
+      <condition><not><property>/tx1/schalter/landing</property></not></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>0.017</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Before Landing</title>
+    <item>
+      <name>Fuel selector</name>
+      <value>BOTH</value>
+      <condition><equals><property>/tx1/tankwahl</property><value>2</value></equals></condition>
+      <marker> <x-m>-1.13</x-m> <y-m>0.0</y-m> <z-m>-0.21</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Propeller lever</name>
+      <value>FULL FORWARD</value>
+      <condition><greater-than><property>/controls/engines/engine[0]/propeller-pitch</property><value>0.95</value></greater-than></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.0</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Landing light</name>
+      <value>ON</value>
+      <condition><property>/tx1/schalter/landing</property></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>0.017</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Flaps</name>
+      <value>AS REQUIRED</value>
+      <marker> <x-m>-1.206</x-m> <y-m>0.08</y-m> <z-m>-0.174</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Shutdown</title>
+    <item>
+      <name>Parking brake</name>
+      <value>SET</value>
+      <condition><property>/controls/gear/brake-parking</property></condition>
+      <marker> <x-m>-1.56</x-m> <y-m>-0.14</y-m> <z-m>-0.30</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Power lever</name>
+      <value>IDLE</value>
+      <condition><less-than><property>/controls/engines/engine[0]/throttle</property><value>0.05</value></less-than></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>-0.055</y-m> <z-m>-0.123</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Avionics</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/avionics</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Condition lever</name>
+      <value>CUT-OFF</value>
+      <condition><property>/controls/engines/engine[0]/cutoff</property></condition>
+      <marker> <x-m>-1.40</x-m> <y-m>0.055</y-m> <z-m>-0.121</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Lights</name>
+      <value>OFF</value>
+      <condition><and><not><property>/tx1/schalter/nav</property></not><not><property>/tx1/schalter/strobe</property></not><not><property>/tx1/schalter/landing</property></not><not><property>/tx1/schalter/taxi</property></not></and></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>-0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Fuel pump</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/fuelpump</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>0.028</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Generator</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/gen</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.073</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Beacon</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/beacon</property></not></condition>
+      <marker> <x-m>-1.125</x-m> <y-m>-0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Battery</name>
+      <value>OFF</value>
+      <condition><not><property>/tx1/schalter/batt</property></not></condition>
+      <marker> <x-m>-1.039</x-m> <y-m>-0.117</y-m> <z-m>0.597</z-m> <scale>0.6</scale> </marker>
+    </item>
+    <item>
+      <name>Fuel selector</name>
+      <value>OFF</value>
+      <condition><equals><property>/tx1/tankwahl</property><value>0</value></equals></condition>
+      <marker> <x-m>-1.13</x-m> <y-m>0.0</y-m> <z-m>-0.21</z-m> <scale>0.6</scale> </marker>
+    </item>
+  </checklist>
+</PropertyList>
